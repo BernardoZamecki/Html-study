@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>
+        Mini Cookie Game
+    </title>
+    <link rel="icon" href="images/cookie.png" type="image/x-icon">
+    <style>
+        body{
+        display: flex;
+        justify-content: center;
+        background-image: url("images/background.jpg");
+        background-size: 250px 250px;
+        background-position: center;
+        background-repeat: repeat;
+    }
+        #cookiePrincipal {
+            transition: transform 0.1s ease;
+            user-select: none;
+            -webkit-user-drag: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+        #cookiePrincipal:hover {
+            transform: scale(1.1);
+        }
+        #cookiePrincipal:active {
+            transform: scale(0.9);
+        }
+        .upgrade-btn {
+            background-color: rgb(216, 183, 119);
+            margin-top: 10px;
+            font-family: cursive;
+            font-size: 4vh;
+            color: rgb(117, 95, 51);
+            border-width: 10px;
+            border-style: ridge;
+            border-color: rgb(117, 95, 51);
+            border-radius: 5px;
+            padding: 10px 20px;
+            cursor: pointer;
+            width: 300px;
+            height: 115px;
+        }
+        .upgrade-btn:hover {
+            background-color: rgb(216, 190, 139);
+            border-color: rgb(126, 107, 68);
+            color: rgb(126, 107, 68);
+        }
+        .upgrade-btn:active {
+            background-color: rgb(209, 170, 93);
+            border-color: rgb(119, 93, 41);
+            color: rgb(119, 93, 41);
+        }
+        .upgrade-mouse {
+            background-color: rgb(216, 183, 119);
+            margin-top: 10px;
+            font-family: cursive;
+            font-size: 4vh;
+            color: rgb(117, 95, 51);
+            border-width: 10px;
+            border-style: ridge;
+            border-color: rgb(117, 95, 51);
+            border-radius: 5px;
+            padding: 10px 20px;
+            cursor: pointer;
+            width: 300px;
+            height: 115px;
+        }
+        .upgrade-mouse:hover {
+            background-color: rgb(216, 190, 139);
+            border-color: rgb(126, 107, 68);
+            color: rgb(126, 107, 68);
+        }
+        .upgrade-mouse:active {
+            background-color: rgb(209, 170, 93);
+            border-color: rgb(119, 93, 41);
+            color: rgb(119, 93, 41);
+        }
+        input:focus {   
+            outline: 5px dotted rgb(119, 93, 4);
+        }
+        button:focus {
+            outline: 5px dotted rgb(119, 93, 41);
+        }
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 10vh;
+            background: rgb(216,183,119);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            font-family: cursive;
+            font-size: 6vh;
+            color: rgb(117, 95, 51);
+            border-bottom: 8px ridge rgb(117, 95, 51);
+        }
+        .main {
+            position: fixed;
+            top: 10vh;
+            left: 0;
+            width: 100vw;
+            height: 50vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            pointer-events: auto;
+        }
+        .footer {
+            position: fixed;
+            top: 60vh;
+            left: 0;
+            width: 100vw;
+            height: 40vh;
+            overflow-y: auto;
+            background: rgb(216,183,119);
+            border-top: 8px ridge rgb(117, 95, 51);
+            display: flex;
+            flex-direction: row;
+            align-items: stretch;
+            padding-top: 20px;
+            z-index: 1;
+            justify-content: space-between;
+            padding-top: 0;
+        }
+        .footer-coluna {
+            flex: 1 1 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 0;
+            border-left: 8px ridge rgb(117, 95, 51);
+            height: 630px;
+        }
+        .footer-coluna:first-child {
+            border-left: none;
+        }
+    </style>
+</head>
+<body>
+    <audio id="cookieClicado" src="audio/click/click.mp3"></audio>
+    <audio id="musicaFundo" src="audio/music/music.mp3" autoplay loop hidden></audio>
+    <div class="header">
+        Mini Cookie Game
+    </div>
+    <div class="main">
+        <div>
+            <button id="playMusica" style="font-size: 3vh; border-width: 8px; border-radius: 5px; border-color: rgb(119, 93, 41); border-style: ridge; background-color: rgb(216, 183, 119); height: 7vh; width: 7vh; box-sizing: border-box; margin-right: 25px;">🔈</button>
+            <input placeholder="Nome da sua padaria" style="font-family: cursive; font-size: 4vh; color: rgb(117, 95, 51); text-align: center; width: 60vw; max-width: 600px; height: 7vh; border-color: rgb(117, 95, 51); border-radius: 5px; border-width: 8px; border-style: ridge; background-color: rgb(216, 183, 119); box-sizing: border-box; margin-bottom: 2vh;">
+        </div>
+        <span id="cookieTotal" style="font-family: cursive; font-size: 5vh; color: rgb(117, 95, 51)">0 cookies</span>
+        <span id="cps" style="font-family: cursive; font-size: 3vh; color: rgb(117, 95, 51)">cps: 0</span>
+        <img src="images/cookie.png" alt="cookiePrincipal" id="cookiePrincipal" style="cursor:pointer; width:25vh; border-radius: 100%;" draggable="false">
+    </div>
+    <div class="footer" id="footerUpgrades" tabindex="-1">
+        <div class="footer-coluna" id="footerMouseUpgrades">
+            <button id="mouseUp1" class="upgrade-mouse">
+                <span style="text-align: center;">2x MP I</span>
+                <br>
+                <span style="text-align: center; font-size: 2vh;">500 cookies</span>
+            </button>
+            <button id="mouseUp2" class="upgrade-mouse">
+                <span style="text-align: center;">2x MP II</span>
+                <br>
+                <span style="text-align: center; font-size: 2vh;">1000 cookies</span>
+            </button>
+            <button id="mouseUp3" class="upgrade-mouse">
+                <span style="text-align: center;">2x MP III</span>
+                <br>
+                <span style="text-align: center; font-size: 2vh;">5000 cookies</span>
+            </button>
+            <button id="mouseUp4" class="upgrade-mouse">
+                <span style="text-align: center;">2x MP IV</span>
+                <br>
+                <span style="text-align: center; font-size: 2vh;">10000 cookies</span>
+            </button>
+        </div>
+        <div class="footer-coluna" id="footerUpgrades" style="background-color: rgb(223, 210, 175); z-index: 1;">
+            <button id="upgrade1" class="upgrade-btn">
+                <span style="text-align: center;">0 vovó(s)</span>
+                <span id="upgradeCps" style="text-align: left; font-size: 2vh;">+1 cps</span>
+                <span id="upgradeValue" style="text-align: right; font-size: 2vh;">50 cookies</span>
+            </button>
+            <button id="upgrade2" class="upgrade-btn">
+                <span style="text-align: center;">0 Padarias(s)</span>
+                <span id="upgradeCps" style="text-align: left; font-size: 2vh;">+10 cps</span>
+                <span id="upgradeValue" style="text-align: right; font-size: 2vh;">600 cookies</span>
+            </button>
+            <button id="upgrade3" class="upgrade-btn">
+                <span style="text-align: center;">0 Fazenda(s)</span>
+                <span id="upgradeCps" style="text-align: left; font-size: 2vh;">+100 cps</span>
+                <span id="upgradeValue" style="text-align: right; font-size: 2vh;">600 cookies</span>
+            </button>
+            <button id="upgrade4" class="upgrade-btn">
+                <span style="text-align: center;">0 Fábrica(s)</span>
+                <span id="upgradeCps" style="text-align: left; font-size: 2vh;">+500 cps</span>
+                <span id="upgradeValue" style="text-align: right; font-size: 2vh;">30000 cookies</span>
+            </button>
+            <button id="upgrade5" class="upgrade-btn">
+                <span style="text-align: center;">0 Teresa(s)</span>
+                <span id="upgradeCps" style="text-align: left; font-size: 2vh;">+1000 cps</span>
+                <span id="upgradeValue" style="text-align: right; font-size: 2vh;">80000 cookies</span>
+            </button>
+        </div>
+        <div class="footer-coluna" id="teste"">
+        </div>
+    </div>
+    <script>
+        let cookies = 0;
+        const totalCookie = document.getElementById("cookieTotal");
+        const botaoCookie = document.getElementById("cookiePrincipal");
+
+        // Defina upgrades ANTES das funções
+        const upgrades = [
+            {
+                id: "upgrade1",
+                nome: "Vovó",
+                quantidade: 0,
+                cps: 1,
+                custo: 50
+            },{
+                id: "upgrade2",
+                nome: "Padaria",
+                quantidade: 0,
+                cps: 10,
+                custo: 600
+            },{
+                id: "upgrade3",
+                nome: "Fazenda",
+                quantidade: 0,
+                cps: 100,
+                custo: 7000
+            },{
+                id: "upgrade4",
+                nome: "Fábrica",
+                quantidade: 0,
+                cps: 500,
+                custo: 30000
+            },{
+                id: "upgrade5",
+                nome: "Teresa",
+                quantidade: 0,
+                cps: 1000,
+                custo: 80000
+            }
+        ];
+
+        function calcularCps() {
+            return upgrades.reduce((total, upg) => total + upg.quantidade * upg.cps, 0);
+        }
+
+        function atualizarUpgradeBtns() {
+            upgrades.forEach(upg => {
+                const btn = document.getElementById(upg.id);
+                btn.innerHTML = `
+                    <span style="text-align: center; width: 100%;">${upg.quantidade} ${upg.nome}(s)</span>
+                    <div style="display: flex; justify-content: space-between; width: 250px; margin-top: 4px;">
+                        <span style="font-size: 2vh;">+${upg.cps} cps</span>
+                        <span style="font-size: 2vh;">${upg.custo} cookies</span>
+                    </div>
+                `;
+                btn.onclick = function() {
+                    if (cookies >= upg.custo) {
+                        cookies -= upg.custo;
+                        upg.quantidade++;
+                        upg.custo = Math.floor(upg.custo * 1.15);
+                        atualizarUpgradeBtns();
+                        totalCookie.textContent = cookies + " cookies";
+                    }
+                }
+            });
+            // Atualiza o CPS na tela
+            document.getElementById("cps").textContent = "cps: " + calcularCps();
+        }
+
+
+        const clique = document.getElementById("cookieClicado")
+        let multiplicadorClique = 1;
+
+        const mouseUpgradeCosts = [500, 1000, 5000, 10000];
+        const mouseUpgrades = document.getElementsByClassName("upgrade-mouse");
+        for (let i = 0; i < mouseUpgrades.length; i++) {
+            mouseUpgrades[i].onclick = function() {
+                if (cookies >= mouseUpgradeCosts[i]) {
+                    cookies -= mouseUpgradeCosts[i];
+                    multiplicadorClique *= 2;
+                    this.remove();
+                    totalCookie.textContent = cookies + " cookies";
+                }
+            };
+        }
+
+
+        botaoCookie.onclick = function(event) {
+            cookies += multiplicadorClique;
+            totalCookie.textContent = cookies + " cookies";
+            const clique = new Audio("audio/click/click.mp3");
+            clique.play();
+
+            const ganhoAoClicar = document.createElement("span");
+            ganhoAoClicar.textContent = "+" + multiplicadorClique;
+            ganhoAoClicar.style.position = "fixed";
+            ganhoAoClicar.style.left = event.clientX + "px";
+            ganhoAoClicar.style.top = event.clientY + "px";
+            ganhoAoClicar.style.fontSize = "4vh";
+            ganhoAoClicar.style.fontFamily = "cursive";
+            ganhoAoClicar.style.color = "rgb(60, 11, 2)";
+            ganhoAoClicar.style.pointerEvents = "none";
+            ganhoAoClicar.style.transition = "transform 0.8s ease, opacity 0.8s ease";
+            ganhoAoClicar.style.transform = "translateY(0)";
+            ganhoAoClicar.style.opacity = "1";
+            ganhoAoClicar.style.zIndex = "5";
+            document.body.appendChild(ganhoAoClicar);
+
+            void ganhoAoClicar.offsetWidth;
+
+            ganhoAoClicar.style.transform = "translateY(-60px)";
+            ganhoAoClicar.style.opacity = "0";
+
+            setTimeout(() => {
+                ganhoAoClicar.remove();
+            }, 800);
+        }
+
+        // Atualiza upgrades ao iniciar
+        atualizarUpgradeBtns();
+
+        // Gera cookies automaticamente pelo CPS
+        setInterval(() => {
+            cookies += calcularCps();
+            totalCookie.textContent = cookies + " cookies";
+        }, 1000);
+
+        const musica = document.getElementById('musicaFundo');
+        const playBtn = document.getElementById('playMusica');
+        let musicaTocando = false;
+
+        playBtn.onclick = function() {
+            if (musicaTocando) {
+                musica.pause();
+                playBtn.textContent = "🔈";
+                musicaTocando = false;
+            } else {
+                musica.play();
+                playBtn.textContent = "🔊";
+                musicaTocando = true;
+            }
+        };
+    </script>
+</body>
+</html>
